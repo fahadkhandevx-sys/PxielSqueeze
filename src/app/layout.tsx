@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, type: "website" },
 };
 const nav = [["/tools/image-compressor", "Image Compressor"], ["/tools/resize-image", "Resize Image"], ["/tools/convert-image", "Convert Image"], ["/tools", "All Tools"], ["/blog", "Blog"]];
-const foot = [["/about", "About"], ["/contact", "Contact"], ["/privacy-policy", "Privacy Policy"], ["/terms-of-service", "Terms"], ["/tools", "Tools"], ["/blog", "Blog"]];
+const foot = [["/tools/image-size-calculator", "Image size calculator"], ["/about", "About"], ["/contact", "Contact"], ["/privacy-policy", "Privacy Policy"], ["/terms-of-service", "Terms"], ["/tools", "Tools"], ["/blog", "Blog"]];
 const themeInit = "try{var t=localStorage.theme;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,12 @@
-# PixelSqueeze – browser-side image compressor (Next.js)
+# PixelSqueeze
 
-**Status: untested.** This was written without running `npm install` or a build. Run `npm run typecheck` and `npm run build` first and fix any errors.
+[PixelSqueeze](https://pixelsqueeze.tech/) compresses, resizes and converts JPG, PNG and WebP images in your browser. Process up to 30 images at once without sending your files to a server.
+
+## Try it online
+
+- [Calculate the size reduction needed for an upload limit](https://pixelsqueeze.tech/tools/image-size-calculator) using just two numbers.
+- [Compress an image to 200 KB](https://pixelsqueeze.tech/tools/compress-image-to-200kb) and check the result before submitting a form.
+- [Compare JPG, PNG and WebP](https://pixelsqueeze.tech/blog/jpg-vs-png-vs-webp) before choosing an output format.
 
 ## Run locally
     npm install

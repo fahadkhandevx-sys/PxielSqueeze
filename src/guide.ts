@@ -13,6 +13,7 @@ Choose images on the [homepage](https://pixelsqueeze.tech/). Set a target size i
 
 ## Tools
 
+- [Image size calculator](https://pixelsqueeze.tech/tools/image-size-calculator)
 - [Image compressor](https://pixelsqueeze.tech/tools/image-compressor)
 - [Resize images](https://pixelsqueeze.tech/tools/resize-image)
 - [Convert formats](https://pixelsqueeze.tech/tools/convert-image)

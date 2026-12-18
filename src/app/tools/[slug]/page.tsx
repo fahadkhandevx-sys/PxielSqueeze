@@ -94,6 +94,7 @@ export default async function ToolPage({ params }: P) {
       <section className="mt-10 max-w-3xl space-y-3 leading-7">
         <h2 className="text-2xl font-semibold">{heading}</h2>
         <p>{advice}</p>
+        <p>Working with an upload limit? <Link className="underline" href="/tools/image-size-calculator">Calculate how many KB to remove</Link>.</p>
         <p>Related tool: <Link className="underline" href={"/tools/"+related}>{tools.find(x=>x.slug===related)?.h1}</Link></p>
         <p>Guide: <Link className="underline" href={"/blog/"+article}>{article==="jpg-vs-png-vs-webp" ? "Compare JPG, PNG and WebP" : article==="how-to-compress-images" ? "Compress images while preserving detail" : "Reduce image size for websites"}</Link></p>
       </section>

@@ -22,5 +22,5 @@ export const metadata: Metadata = {
 };
 export default function Tools() {
   return (<><h1 className="text-3xl font-bold">Free image tools</h1><p className="mt-3">Choose a file format if you need to preserve transparency or compatibility. For an upload limit, start with the closest target size and check the downloaded file.</p>
-    <ul className="mt-4 space-y-3">{tools.map((t) => <li key={t.slug}><Link className="font-medium text-blue-700 underline dark:text-blue-400" href={`/tools/${t.slug}`}>{t.h1}</Link><p className="text-sm text-neutral-600 dark:text-neutral-400">{t.description}</p></li>)}</ul></>);
+    <ul className="mt-4 space-y-3"><li><Link className="font-medium text-blue-700 underline dark:text-blue-400" href="/tools/image-size-calculator">Image size calculator</Link><p>Calculate the reduction needed to meet an upload limit.</p></li>{tools.map((t) => <li key={t.slug}><Link className="font-medium text-blue-700 underline dark:text-blue-400" href={`/tools/${t.slug}`}>{t.h1}</Link><p className="text-sm text-neutral-600 dark:text-neutral-400">{t.description}</p></li>)}</ul></>);
 }
