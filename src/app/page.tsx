@@ -1,3 +1,4 @@
+import { email } from "@/guide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Compressor from "@/components/Compressor";
@@ -16,12 +17,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description }
 };
 
+export const dynamic = "force-dynamic";
+
+const publisher = { "@id": url+"#organization" };
 const data = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": url+"#site", name: "PixelSqueeze", url },
+    { "@type": "Organization", ...publisher, name: "PixelSqueeze", url, email, description,
+      sameAs: ["https://github.com/fahadkhandevx-sys/PxielSqueeze"] },
+    { "@type": "WebSite", publisher, "@id": url+"#site", name: "PixelSqueeze", url },
     { "@type": "WebApplication", name: "PixelSqueeze Image Compressor",
-      url, description, isPartOf: { "@id": url+"#site" },
+      url, description, publisher, isPartOf: { "@id": url+"#site" },
       applicationCategory: "MultimediaApplication", operatingSystem: "Any",
       isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }
   ]
@@ -29,7 +35,7 @@ const data = {
 
 function CompressorGuide() {
   return <section className="mt-12 max-w-3xl space-y-4 leading-7" aria-labelledby="compression-guide">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(data)}} />
+
     <h2 className="text-2xl font-semibold" id="compression-guide">How to compress an image to a file size limit</h2>
     <ol className="list-decimal space-y-2 pl-6">
       <li>Select up to 30 JPG, PNG or WebP files, each up to 25 MB.</li>
@@ -49,6 +55,7 @@ const faqs = [
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(data).replace(/</g, "\\u003c")}} />
       <h1 className="text-4xl font-bold tracking-tight">Compress Images Online for Free</h1>
       <p className="mt-3 max-w-2xl text-neutral-600 dark:text-neutral-400">Reduce JPG, PNG and WebP file sizes, resize and convert formats, all privately in your browser.</p>
       <div className="mt-6"><Compressor tool={tools[0]} /></div>
@@ -62,4 +69,3 @@ export default function Home() {
     </>
   );
 }
-

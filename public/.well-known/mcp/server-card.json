@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "name": "PixelSqueeze",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": { "name": "PixelSqueeze", "version": "1.0.0" },
+  "description": "Read the PixelSqueeze image tools guide.",
+  "endpoint": "https://pixelsqueeze.tech/mcp",
+  "transport": { "type": "streamable-http", "endpoint": "https://pixelsqueeze.tech/mcp" },
+  "capabilities": { "resources": { "subscribe": false, "listChanged": false } }
+}
