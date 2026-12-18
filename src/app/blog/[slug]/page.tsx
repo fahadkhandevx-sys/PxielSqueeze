@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.description, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { type: "article", title: p.title, description: p.description } };
+  return { title: p.title, description: p.description, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { type: "article", siteName: site.name, url: "/blog/"+p.slug, title: p.title, description: p.description }, twitter: { card: "summary", title: p.title, description: p.description } };
 }
 export default async function Post({ params }: P) {
   const { slug } = await params;
@@ -24,7 +24,7 @@ export default async function Post({ params }: P) {
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, dateModified: p.updated, author: { "@type": "Organization", name: site.author }, mainEntityOfPage: `${site.url}/blog/${p.slug}` };
   return (
     <article className="max-w-3xl">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [ ["Home", "/"], ["Blog", "/blog"], [p.title, "/blog/"+p.slug] ].map(([name,path],i)=>({ "@type": "ListItem", position:i+1, name, item:new URL(path,site.url).href })) }]).replace(/</g, "\\u003c") }} />
       <nav aria-label="Breadcrumb" className="text-sm text-neutral-500"><Link href="/" className="hover:underline">Home</Link> / <Link href="/blog" className="hover:underline">Blog</Link></nav>
       <h1 className="mt-2 text-3xl font-bold tracking-tight">{p.title}</h1>
       <p className="mt-1 text-sm text-neutral-500">By {site.author} · Last updated {p.updated}</p>

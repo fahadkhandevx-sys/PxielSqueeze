@@ -1,6 +1,24 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
-export const metadata: Metadata = { title: "About", description: "About PixelSqueeze, a free, privacy-first image compression tool.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = {
+  "title": "About PixelSqueeze",
+  "description": "Learn who built PixelSqueeze and how its free image compressor, resizer and converter process files locally in your browser.",
+  "alternates": {
+    "canonical": "/about"
+  },
+  "openGraph": {
+    "title": "About PixelSqueeze",
+    "description": "Learn who built PixelSqueeze and how its free image compressor, resizer and converter process files locally in your browser.",
+    "url": "/about",
+    "siteName": "PixelSqueeze",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary",
+    "title": "About PixelSqueeze",
+    "description": "Learn who built PixelSqueeze and how its free image compressor, resizer and converter process files locally in your browser."
+  }
+};
 export default function Page() {
   return (
     <div className="max-w-3xl space-y-3 leading-relaxed">
