@@ -24,6 +24,44 @@ export default function Compressor({ tool }: { tool: Tool }) {
   const [bg, setBg] = useState("#ffffff");
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
+  useEffect(() => {
+    const context = (navigator as Navigator & {
+      modelContext?: {
+        registerTool(tool: object, options?: { signal: AbortSignal }): void;
+        unregisterTool?(name: string): void;
+      };
+    }).modelContext;
+    if (!context?.registerTool) return;
+
+    const controller = new AbortController();
+    const name = "pixelsqueeze_set_target_size";
+    try {
+      context.registerTool({
+        name,
+        description: "Set the target size in KB per image for the next PixelSqueeze compression. Does not select, upload, compress or download files.",
+        inputSchema: {
+          type: "object",
+          properties: { targetKB: { type: "integer", minimum: 1, maximum: 25600 } },
+          required: ["targetKB"],
+          additionalProperties: false,
+        },
+        async execute({ targetKB }: { targetKB: number }) {
+          const valid = Number.isInteger(targetKB) && targetKB >= 1 && targetKB <= 25600;
+          if (valid) setTarget(String(targetKB));
+          return { isError: !valid, content: [{ type: "text", text: valid
+            ? `Target set to ${targetKB} KB per image. Review settings before compressing.`
+            : "Enter a whole number from 1 to 25600 KB." }] };
+        },
+      }, { signal: controller.signal });
+    } catch (error) {
+      console.warn("PixelSqueeze WebMCP registration failed", error);
+      return;
+    }
+    return () => {
+      if (context.unregisterTool) context.unregisterTool(name);
+      else controller.abort();
+    };
+  }, []);
   const ac = useRef<AbortController | null>(null);
   const all = useRef<Item[]>([]);
   all.current = items;
